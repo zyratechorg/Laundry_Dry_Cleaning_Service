@@ -62,11 +62,28 @@ body {
   line-height: 1.6;
 }
 
-h1, h2, h3, h4, h5, h6, .font-heading {
+h1, h2, h3, h4, h5, h6, .font-heading, .hero-title, .section-title, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
   font-family: var(--ff-font-heading);
-  font-weight: 700;
+  font-weight: 600 !important;
   color: var(--ff-dark);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
+}
+
+.hero-subtitle,
+.section-subtitle,
+.lead,
+.hero-subtext-enhanced,
+p.lead {
+  font-weight: 500 !important;
+  line-height: 1.6;
+}
+
+h5, h6 {
+  font-weight: 550 !important;
+}
+
+small, .small, .text-muted {
+  font-weight: 450;
 }
 
 a {
@@ -257,14 +274,14 @@ img {
   left: 0;
   right: 0;
   z-index: 9999;
-  padding: 12px 0;
+  padding: 6px 0;
   transition: var(--ff-transition);
   flex-wrap: nowrap !important;
 }
 
 .fresh-navbar.scrolled {
-  padding: 10px 0;
-  background: rgba(255, 255, 255, 0.85);
+  padding: 4px 0;
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
@@ -288,8 +305,8 @@ img {
   align-items: center;
   gap: 8px;
   font-family: var(--ff-font-heading);
-  font-weight: 800;
-  font-size: 1.35rem;
+  font-weight: 600;
+  font-size: 1.25rem;
   color: #FFFFFF;
   white-space: nowrap !important;
   flex-shrink: 0 !important;
@@ -380,12 +397,13 @@ img {
 .fresh-navbar:not(.scrolled) #rtl-toggle-btn {
   border-color: rgba(255, 255, 255, 0.8) !important;
   color: #FFFFFF !important;
-  background: rgba(255, 255, 255, 0.12) !important;
+  background: rgba(255, 255, 255, 0.15) !important;
 }
 
 .fresh-navbar:not(.scrolled) #theme-toggle-btn:hover,
 .fresh-navbar:not(.scrolled) #rtl-toggle-btn:hover {
-  background: rgba(255, 255, 255, 0.25) !important;
+  background: var(--ff-primary) !important;
+  border-color: var(--ff-primary) !important;
   color: #FFFFFF !important;
 }
 
@@ -400,7 +418,7 @@ img {
   flex-shrink: 0 !important;
 }
 
-.nav-cta-group .btn {
+.nav-cta-group .btn:not(#theme-toggle-btn):not(#rtl-toggle-btn) {
   padding: 7px 16px !important;
   font-size: 0.85rem !important;
   white-space: nowrap !important;
@@ -1119,14 +1137,18 @@ body.dark-mode .glass-card .btn-outline-primary:hover {
   100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
 }
 
-/* Water Wave Footer & High-Contrast Link Hover Effects */
+/* ==========================================================================
+   WATER WAVE FOOTER (LIGHT MODE DEFAULT & DARK MODE)
+   ========================================================================== */
 .water-footer {
   position: relative;
-  background-color: #0F172A !important;
-  color: #FFFFFF !important;
+  background-color: #F8FAFC !important;
+  background: linear-gradient(180deg, #EDF5FD 0%, #F8FAFC 100%) !important;
+  color: #0F172A !important;
   padding-top: 100px;
   padding-bottom: 40px;
   overflow: hidden;
+  border-top: 1px solid #E2E8F0;
 }
 
 .wave-svg {
@@ -1135,7 +1157,7 @@ body.dark-mode .glass-card .btn-outline-primary:hover {
   left: 0;
   width: 100%;
   height: 60px;
-  fill: #0F172A !important;
+  fill: #EDF5FD !important;
 }
 
 .water-footer h1,
@@ -1145,8 +1167,9 @@ body.dark-mode .glass-card .btn-outline-primary:hover {
 .water-footer h5,
 .water-footer h6,
 .water-footer .font-heading,
-.water-footer .navbar-brand-logo {
-  color: #FFFFFF !important;
+.water-footer .navbar-brand-logo,
+.water-footer .text-white {
+  color: #0F172A !important;
 }
 
 .water-footer p,
@@ -1154,21 +1177,22 @@ body.dark-mode .glass-card .btn-outline-primary:hover {
 .water-footer small,
 .water-footer li,
 .water-footer .text-white-50 {
-  color: rgba(248, 250, 252, 0.8) !important;
+  color: #64748B !important;
 }
 
 .water-footer a {
-  color: rgba(248, 250, 252, 0.85) !important;
+  color: #475569 !important;
   transition: var(--ff-transition);
 }
 
 .water-footer a:hover,
 .water-footer a.hover-info:hover {
-  color: #38BDF8 !important;
+  color: #0EA5E9 !important;
   padding-left: 6px;
   display: inline-block;
 }
 
+.water-footer .footer-social-icons,
 .footer-social-icons {
   display: flex;
   align-items: center;
@@ -1176,23 +1200,96 @@ body.dark-mode .glass-card .btn-outline-primary:hover {
   flex-wrap: wrap;
 }
 
+.water-footer .footer-social-icons .btn,
+.water-footer .btn-outline-light,
 .footer-social-icons .btn {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border-color: rgba(255, 255, 255, 0.3) !important;
-  color: #FFFFFF !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  border: 1px solid #CBD5E1 !important;
+  background: #FFFFFF !important;
+  color: #0EA5E9 !important;
+  box-shadow: 0 2px 6px rgba(14, 165, 233, 0.08) !important;
   transition: var(--ff-transition);
 }
 
+.water-footer .footer-social-icons .btn:hover,
+.water-footer .btn-outline-light:hover,
 .footer-social-icons .btn:hover {
   background: var(--ff-primary) !important;
   border-color: var(--ff-primary) !important;
   color: #FFFFFF !important;
   transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.25) !important;
+}
+
+.water-footer .border-secondary {
+  border-color: #E2E8F0 !important;
+}
+
+/* Water Wave Footer in Dark Mode */
+body.dark-mode .water-footer {
+  background-color: #0F172A !important;
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+  border-top: 1px solid #1E293B;
+}
+
+body.dark-mode .wave-svg {
+  fill: #0F172A !important;
+}
+
+body.dark-mode .water-footer h1,
+body.dark-mode .water-footer h2,
+body.dark-mode .water-footer h3,
+body.dark-mode .water-footer h4,
+body.dark-mode .water-footer h5,
+body.dark-mode .water-footer h6,
+body.dark-mode .water-footer .font-heading,
+body.dark-mode .water-footer .navbar-brand-logo,
+body.dark-mode .water-footer .text-white {
+  color: #FFFFFF !important;
+}
+
+body.dark-mode .water-footer p,
+body.dark-mode .water-footer span:not(.badge),
+body.dark-mode .water-footer small,
+body.dark-mode .water-footer li,
+body.dark-mode .water-footer .text-white-50 {
+  color: rgba(248, 250, 252, 0.8) !important;
+}
+
+body.dark-mode .water-footer a {
+  color: rgba(248, 250, 252, 0.85) !important;
+}
+
+body.dark-mode .water-footer a:hover,
+body.dark-mode .water-footer a.hover-info:hover {
+  color: #38BDF8 !important;
+}
+
+body.dark-mode .water-footer .footer-social-icons .btn,
+body.dark-mode .water-footer .btn-outline-light,
+body.dark-mode .footer-social-icons .btn {
+  background: rgba(30, 41, 59, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+body.dark-mode .water-footer .footer-social-icons .btn:hover,
+body.dark-mode .water-footer .btn-outline-light:hover,
+body.dark-mode .footer-social-icons .btn:hover {
+  background: var(--ff-primary) !important;
+  border-color: var(--ff-primary) !important;
+  color: #FFFFFF !important;
+}
+
+body.dark-mode .water-footer .border-secondary {
+  border-color: #334155 !important;
 }
 
 /* Back-to-Top Floating Button */
@@ -2375,5 +2472,255 @@ body.dark-mode .social-login-btn:hover i {
   }
 }
 
+/* ==========================================================================
+   ENHANCED UI STANDARDIZATION FIXES
+   ========================================================================== */
 
+/* 1. Home Page "Full Control" Progress Tracker Icon Circle Standardization */
+.tracker-step-circle {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  transition: var(--ff-transition);
+}
+
+.tracker-step-circle i {
+  font-size: 1.25rem !important;
+  line-height: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.tracker-step-circle.bg-primary {
+  background-color: #0EA5E9 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35) !important;
+}
+
+.tracker-step-circle.bg-secondary {
+  background-color: rgba(148, 163, 184, 0.22) !important;
+  color: #94A3B8 !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+}
+
+/* 2. Header & Topbar Circular Icon Toggle Standardization */
+#theme-toggle-btn,
+#rtl-toggle-btn,
+.btn-icon-toggle,
+#mobile-theme-toggle-btn,
+#mobile-rtl-toggle-btn,
+#nav-mobile-theme-toggle-btn,
+#nav-mobile-rtl-toggle-btn,
+#dashboard-sidebar-toggle,
+.mobile-nav-controls .hamburger-toggle {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  max-width: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+  transition: var(--ff-transition);
+}
+
+/* Header Toggles - Light Mode High Contrast */
+#theme-toggle-btn,
+#rtl-toggle-btn,
+.btn-icon-toggle,
+#mobile-theme-toggle-btn,
+#mobile-rtl-toggle-btn,
+#nav-mobile-theme-toggle-btn,
+#nav-mobile-rtl-toggle-btn {
+  background: rgba(14, 165, 233, 0.12) !important;
+  border: 1.5px solid var(--ff-primary) !important;
+  color: var(--ff-primary) !important;
+}
+
+#theme-toggle-btn:hover,
+#rtl-toggle-btn:hover,
+.btn-icon-toggle:hover,
+#mobile-theme-toggle-btn:hover,
+#mobile-rtl-toggle-btn:hover,
+#nav-mobile-theme-toggle-btn:hover,
+#nav-mobile-rtl-toggle-btn:hover {
+  background: var(--ff-primary) !important;
+  border-color: var(--ff-primary) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35) !important;
+}
+
+#theme-toggle-btn i,
+#rtl-toggle-btn i,
+.btn-icon-toggle i,
+#mobile-theme-toggle-btn i,
+#mobile-rtl-toggle-btn i,
+#nav-mobile-theme-toggle-btn i,
+#nav-mobile-rtl-toggle-btn i {
+  color: inherit !important;
+  font-size: 1.05rem !important;
+  line-height: 1 !important;
+}
+
+/* Header Toggles on Transparent Navbar (over hero banners) */
+.fresh-navbar:not(.scrolled) #theme-toggle-btn,
+.fresh-navbar:not(.scrolled) #rtl-toggle-btn {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
+  color: #FFFFFF !important;
+}
+
+.fresh-navbar:not(.scrolled) #theme-toggle-btn:hover,
+.fresh-navbar:not(.scrolled) #rtl-toggle-btn:hover {
+  background: var(--ff-primary) !important;
+  border-color: var(--ff-primary) !important;
+  color: #FFFFFF !important;
+}
+
+/* Header Toggles in Dark Mode */
+body.dark-mode #theme-toggle-btn,
+body.dark-mode #rtl-toggle-btn,
+body.dark-mode .btn-icon-toggle,
+body.dark-mode #mobile-theme-toggle-btn,
+body.dark-mode #mobile-rtl-toggle-btn,
+body.dark-mode #nav-mobile-theme-toggle-btn,
+body.dark-mode #nav-mobile-rtl-toggle-btn,
+body.dark-mode #dashboard-sidebar-toggle {
+  background: rgba(56, 189, 248, 0.15) !important;
+  border: 1.5px solid #38BDF8 !important;
+  color: #38BDF8 !important;
+}
+
+body.dark-mode #theme-toggle-btn:hover,
+body.dark-mode #rtl-toggle-btn:hover,
+body.dark-mode .btn-icon-toggle:hover,
+body.dark-mode #mobile-theme-toggle-btn:hover,
+body.dark-mode #mobile-rtl-toggle-btn:hover,
+body.dark-mode #nav-mobile-theme-toggle-btn:hover,
+body.dark-mode #nav-mobile-rtl-toggle-btn:hover,
+body.dark-mode #dashboard-sidebar-toggle:hover {
+  background: #38BDF8 !important;
+  border-color: #38BDF8 !important;
+  color: #0F172A !important;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4) !important;
+}
+
+/* 3. Authentication Page Brand Name Hover Fix (Remove underline & shadow effects) */
+.auth-brand-logo:hover,
+.navbar-brand-logo:hover,
+a.auth-brand-logo:hover,
+a.navbar-brand-logo:hover,
+.glass-card a.auth-brand-logo:hover,
+.glass-card a.navbar-brand-logo:hover,
+.glass-card .auth-brand-logo:hover,
+.glass-card .navbar-brand-logo:hover,
+.auth-card a.auth-brand-logo:hover,
+.auth-card a.navbar-brand-logo:hover,
+body.dark-mode .auth-brand-logo:hover,
+body.dark-mode .navbar-brand-logo:hover {
+  text-decoration: none !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-text-decorations-in-effect: none !important;
+  transform: none !important;
+}
+
+/* 4. Dashboard "My Active Orders" Buttons Consistent Corner Radius */
+#tab-orders .btn,
+#tab-orders a.btn,
+#tab-orders button.btn {
+  border-radius: var(--ff-radius-full) !important;
+}
+
+/* 5. Dashboard "Schedule Pickup" Preferred Date and Time Input Icon Contrast */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer !important;
+  filter: invert(0.35) sepia(100%) saturate(600%) hue-rotate(165deg) brightness(1.1) !important;
+  opacity: 1 !important;
+  display: block;
+}
+
+body.dark-mode input[type="date"]::-webkit-calendar-picker-indicator,
+body.dark-mode input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+body.dark-mode input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(2) drop-shadow(0 0 2px rgba(56, 189, 248, 0.6)) !important;
+  opacity: 1 !important;
+}
+
+/* 6. Contact Page Map & Phone Icon Circle Standardization */
+.contact-icon-circle {
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 52px !important;
+  max-width: 52px !important;
+  min-height: 52px !important;
+  max-height: 52px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+  transition: var(--ff-transition);
+}
+
+/* 7. Auth Pages Floating Controls & 360px Mobile Responsiveness */
+.auth-floating-controls {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 10000;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+html[dir="rtl"] .auth-floating-controls {
+  right: auto !important;
+  left: 14px !important;
+}
+
+@media (max-width: 480px) {
+  .auth-floating-controls {
+    top: 10px !important;
+    right: 10px !important;
+    gap: 8px !important;
+  }
+  
+  html[dir="rtl"] .auth-floating-controls {
+    right: auto !important;
+    left: 10px !important;
+  }
+}
+
+/* 8. Hero Subtext High-Contrast Visibility */
+.hero-subtext-enhanced {
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95) !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+}
 
